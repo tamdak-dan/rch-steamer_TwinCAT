@@ -85,12 +85,12 @@ bFirstCycle := FALSE;
 // repeat-fire.
 
 // capture EIP signals
-rtSesOn    (CLK := GVL_REMOTE.bCmdSesOn);
-rtSesOff   (CLK := GVL_REMOTE.bCmdSesOff);
-rtDelOn    (CLK := GVL_REMOTE.bCmdDeliveryOn);
-rtDelOff   (CLK := GVL_REMOTE.bCmdDeliveryOff);
-rtReset    (CLK := GVL_REMOTE.bCmdFaultReset);
-rtApplyFlow(CLK := GVL_REMOTE.bCmdApplyFlow);
+rtSesOn    (CLK := GVL_REMOTE_EIP.bCmdSesOn);
+rtSesOff   (CLK := GVL_REMOTE_EIP.bCmdSesOff);
+rtDelOn    (CLK := GVL_REMOTE_EIP.bCmdDeliveryOn);
+rtDelOff   (CLK := GVL_REMOTE_EIP.bCmdDeliveryOff);
+rtReset    (CLK := GVL_REMOTE_EIP.bCmdFaultReset);
+rtApplyFlow(CLK := GVL_REMOTE_EIP.bCmdApplyFlow);
 
 // set commands from HMI when in 'local' (HMI) control
 IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 0 THEN
@@ -168,28 +168,28 @@ GVL_HMI.stHmiStatus.sPlcVersion 	:= GVL_HMI.S_PLC_VERSION;
 
 
 // publish status EthernetIP
-GVL_REMOTE.nStateCode := TO_BYTE(eState);
-GVL_REMOTE.bAnyFault := stFaults.bAnyFault; 
-GVL_REMOTE.bSesOn := eState = E_SystemState.CheckIfHot OR eState = E_SystemState.FillWater 
+GVL_REMOTE_EIP.nStateCode := TO_BYTE(eState);
+GVL_REMOTE_EIP.bAnyFault := stFaults.bAnyFault; 
+GVL_REMOTE_EIP.bSesOn := eState = E_SystemState.CheckIfHot OR eState = E_SystemState.FillWater 
 					 OR eState = E_SystemState.InitMain OR eState = E_SystemState.PurgeVessel
 					 OR eState = E_SystemState.SetDiffPressure OR eState = E_SystemState.SteamFlowing;
-GVL_REMOTE.bSteamReady := bReady;
-GVL_REMOTE.bDeliveryOn := bDeliveryPermit;
-IF GVL_HMI.stHmiSetpoints.bSetSize25L THEN GVL_REMOTE.nModelSlm := 25; 
-ELSIF GVL_HMI.stHmiSetpoints.bSetSize50L THEN GVL_REMOTE.nModelSlm := 50; END_IF
-GVL_REMOTE.rFlowMeasured := stProcess.rFlowActual;
-GVL_REMOTE.rFlowSetpoint := stProcess.rFlowSetpoint;
-GVL_REMOTE.rPT1 := stProcess.rPt1Upstream;
-GVL_REMOTE.rPT2 := stProcess.rPt2Downstream;
-GVL_REMOTE.rTC1 := stProcess.rTc1Spa;
-GVL_REMOTE.rTC2 := stProcess.rTc2FlowMeter;
-GVL_REMOTE.rTC3 := stProcess.rTc3External;
-GVL_REMOTE.rTC4 := stProcess.rTc4Delivery;
-GVL_REMOTE.nFaultCode1 := aActiveFaults_BYTE[1];
-GVL_REMOTE.nFaultCode2 := aActiveFaults_BYTE[2];
-GVL_REMOTE.nFaultCode3 := aActiveFaults_BYTE[3];
-GVL_REMOTE.nFaultCode4 := aActiveFaults_BYTE[4];
-GVL_REMOTE.nFaultCode5 := aActiveFaults_BYTE[5];
+GVL_REMOTE_EIP.bSteamReady := bReady;
+GVL_REMOTE_EIP.bDeliveryOn := bDeliveryPermit;
+IF GVL_HMI.stHmiSetpoints.bSetSize25L THEN GVL_REMOTE_EIP.nModelSlm := 25; 
+ELSIF GVL_HMI.stHmiSetpoints.bSetSize50L THEN GVL_REMOTE_EIP.nModelSlm := 50; END_IF
+GVL_REMOTE_EIP.rFlowMeasured := stProcess.rFlowActual;
+GVL_REMOTE_EIP.rFlowSetpoint := stProcess.rFlowSetpoint;
+GVL_REMOTE_EIP.rPT1 := stProcess.rPt1Upstream;
+GVL_REMOTE_EIP.rPT2 := stProcess.rPt2Downstream;
+GVL_REMOTE_EIP.rTC1 := stProcess.rTc1Spa;
+GVL_REMOTE_EIP.rTC2 := stProcess.rTc2FlowMeter;
+GVL_REMOTE_EIP.rTC3 := stProcess.rTc3External;
+GVL_REMOTE_EIP.rTC4 := stProcess.rTc4Delivery;
+GVL_REMOTE_EIP.nFaultCode1 := aActiveFaults_BYTE[1];
+GVL_REMOTE_EIP.nFaultCode2 := aActiveFaults_BYTE[2];
+GVL_REMOTE_EIP.nFaultCode3 := aActiveFaults_BYTE[3];
+GVL_REMOTE_EIP.nFaultCode4 := aActiveFaults_BYTE[4];
+GVL_REMOTE_EIP.nFaultCode5 := aActiveFaults_BYTE[5];
 
 
 // capture PLC system time

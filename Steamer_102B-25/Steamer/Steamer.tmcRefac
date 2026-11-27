@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Refactors>
+  <Renames>
+    <RenamedType>
+      <Type guid="752b9d74-af74-43a7-bdbd-59f06e86088b">GVL_REMOTE</Type>
+      <From>GVL_REMOTE</From>
+      <To>GVL_REMOTE_EIP</To>
+    </RenamedType>
+  </Renames>
+</Refactors>

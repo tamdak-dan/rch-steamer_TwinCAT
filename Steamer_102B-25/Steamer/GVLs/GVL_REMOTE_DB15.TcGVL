@@ -1,16 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.19">
-  <GVL Name="GVL_REMOTE" Id="{752b9d74-af74-43a7-bdbd-59f06e86088b}">
+  <GVL Name="GVL_REMOTE_DB15" Id="{accab6fa-bf8b-4d56-a182-32b71496cff6}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
-    // =========================================================================
-    // EtherNet/IP or remote interface (ex: EL6652-0010, Box 7): run-page control only
-    // Add the Box 7 connection items in this SAME order and type, then link.
-    // Commands act on the RISING EDGE (0 -> 1); the scanner sets the bit, the
-    // PLC acts once, and the scanner should drop it back to 0.
-    // =========================================================================
-
-    // ---- INPUTS: scanner -> PLC (TwinCAT "Inputs" folder) -------- 12 bytes --
+// ---- INPUTS: scanner -> PLC (TwinCAT "Inputs" folder) -------- 12 bytes --
 	rSetFlow           AT %I* : REAL;   // flow setpoint [SLM]
     nSpareIn           AT %I* : REAL;   // reserved, keeps rSetFlow on a 4-byte boundary    
 	bCmdSesOn          AT %I* : BOOL;   // system enabled  (SES on)
