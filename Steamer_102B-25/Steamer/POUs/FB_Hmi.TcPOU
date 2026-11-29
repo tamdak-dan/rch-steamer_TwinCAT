@@ -111,6 +111,12 @@ rtReset_DB15		(CLK := GVL_REMOTE_DB15.bCmdFaultReset);
 bCmdDB15On			:= rtRemoteOn.Q;
 bCmdDB15Off			:= ftRemoteOff.Q;
 
+IF bCmdDB15Off THEN
+	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 0;
+ELSIF bCmdDB15On THEN
+	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 2;
+END_IF
+
 
 // set commands from HMI when in 'local' (HMI) control
 IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 0 THEN
