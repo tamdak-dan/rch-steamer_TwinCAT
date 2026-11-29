@@ -10,12 +10,11 @@ VAR_GLOBAL
     bDeliveryEnalbe		AT %I* : BOOL;   // delivery enabled
     bCmdFaultReset     	AT %I* : BOOL;   // fault reset
 	bAutofillEnable		AT %I* : BOOL;
-    
 	
     // ---- OUTPUTS: PLC -> REMOTE SYSTEM
 	
 	// process data
-    rFlowMeasured      AT %Q* : REAL;   // [SLM]
+    rFlowMeasured		AT %Q* : REAL;   // [SLM]
                                             
 	// system                               
 	bRemoteActive		AT %Q* : BOOL;	// remote system is currently active

@@ -6,5 +6,35 @@
       <From>GVL_REMOTE</From>
       <To>GVL_REMOTE_EIP</To>
     </RenamedType>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtSesOn</From>
+      <To>rtSesOn_EIP</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtSesOff</From>
+      <To>rtSesOff_EIP</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtDelOn</From>
+      <To>rtDelOn_EIP</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtDelOff</From>
+      <To>rtDelOff_EIP</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtReset</From>
+      <To>rtReset_EIP</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="8f208da5-e654-4ab9-8425-89789dddd507">FB_Hmi</Type>
+      <From>rtApplyFlow</From>
+      <To>rtApplyFlow_EIP</To>
+    </RenamedSymbol>
   </Renames>
 </Refactors>
