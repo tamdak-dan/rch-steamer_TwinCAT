@@ -127,6 +127,8 @@ IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 0 THEN
 	bCmdFaultReset 		:= GVL_HMI.stHmiCommand.bFaultReset;
 	bCmdFaultAck   		:= GVL_HMI.stHmiCommand.bFaultAck;
 	bCmdApplySetpoints	:= GVL_HMI.stHmiCommand.bApplySetpoints;
+	bCmdAutofillOn  	:= GVL_HMI.stHmiCommand.bAutofillOn;
+	bCmdAutofillOff  	:= GVL_HMI.stHmiCommand.bAutofillOff;
 	
 // set commands from EthernetIP source if active
 ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN
@@ -135,7 +137,9 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN
     bCmdDeliveryOn     	:= rtDelOn_EIP.Q;
     bCmdDeliveryOff    	:= rtDelOff_EIP.Q;
     bCmdFaultReset     	:= rtReset_EIP.Q;
-    bCmdApplySetpoints 	:= rtApplyFlow_EIP.Q;	
+    bCmdApplySetpoints 	:= rtApplyFlow_EIP.Q;
+	bCmdAutofillOn  	:= GVL_HMI.stHmiCommand.bAutofillOn;
+	bCmdAutofillOff  	:= GVL_HMI.stHmiCommand.bAutofillOff;
 
 // set commands from Remote DB15 if active
 ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
@@ -144,8 +148,8 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
     bCmdDeliveryOn     	:= rtDelOn_DB15.Q;
     bCmdDeliveryOff    	:= ftDelOff_DB15.Q;
     bCmdFaultReset     	:= rtReset_DB15.Q;
-	bCmdAutofillOff		:= rtAutofillOn_DB15;
-	bCmdAutofillOn		:= ftAutofillOff_DB15;
+	bCmdAutofillOn		:= rtAutofillOn_DB15.Q;
+	bCmdAutofillOff		:= ftAutofillOff_DB15.Q;
 	
 END_IF
 
@@ -154,8 +158,6 @@ bCmdEnterMaint 		:= GVL_HMI.stHmiCommand.bEnterMaint;
 bCmdExitMaint  		:= GVL_HMI.stHmiCommand.bExitMaint;
 bCmdExtHeaterOn     := GVL_HMI.stHmiCommand.bExtHeaterOn;
 bCmdExtHeaterOff    := GVL_HMI.stHmiCommand.bExtHeaterOff;
-bCmdAutofillOn  	:= GVL_HMI.stHmiCommand.bAutofillOn;
-bCmdAutofillOff  	:= GVL_HMI.stHmiCommand.bAutofillOff;
 bCmdDpLoopOn   		:= GVL_HMI.stHmiCommand.bDpControlOn;
 bCmdDpLoopOff   	:= GVL_HMI.stHmiCommand.bDpControlOff;
 bCmdTempLoopOn 		:= GVL_HMI.stHmiCommand.bTempControlOn;
