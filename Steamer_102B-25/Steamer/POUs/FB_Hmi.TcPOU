@@ -111,7 +111,7 @@ rtReset_DB15		(CLK := GVL_REMOTE_DB15.bCmdFaultReset);
 bCmdDB15On			:= rtRemoteOn.Q;
 bCmdDB15Off			:= ftRemoteOff.Q;
 
-IF bCmdDB15Off THEN
+IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 AND bCmdDB15Off THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 0;
 ELSIF bCmdDB15On THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 2;
@@ -144,6 +144,8 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
     bCmdDeliveryOn     	:= rtDelOn_DB15.Q;
     bCmdDeliveryOff    	:= ftDelOff_DB15.Q;
     bCmdFaultReset     	:= rtReset_DB15.Q;
+	bCmdAutofillOff		:= rtAutofillOn_DB15;
+	bCmdAutofillOn		:= ftAutofillOff_DB15;
 	
 END_IF
 
