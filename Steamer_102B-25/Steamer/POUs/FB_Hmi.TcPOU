@@ -151,6 +151,11 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
 	bCmdAutofillOn		:= rtAutofillOn_DB15.Q;
 	bCmdAutofillOff		:= ftAutofillOff_DB15.Q;
 	
+	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 THEN
+		bCmdApplySetpoints := TRUE;
+		GVL_REMOTE_DB15.nSetFlowPrev := GVL_REMOTE_DB15.nSetFlow;
+	END_IF
+	
 END_IF
 
 // process HMI commands independent of remote/local control

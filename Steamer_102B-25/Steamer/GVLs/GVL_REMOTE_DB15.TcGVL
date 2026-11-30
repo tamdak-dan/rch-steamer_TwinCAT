@@ -4,7 +4,8 @@
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
 // ---- INPUTS: REMOTE SYSTEM -> PLC
-	nSetFlow			AT %I* : INT;   // flow setpoint [SLM]    
+	nSetFlow			AT %I* : INT;   // flow setpoint [raw] 
+	nSetFlowPrev			   : INT;	// previously applied value   
 	bRemoteEnable		AT %I* : BOOL;
 	bSesEnable			AT %I* : BOOL;
     bDeliveryEnalbe		AT %I* : BOOL;   // delivery enabled
@@ -14,7 +15,7 @@ VAR_GLOBAL
     // ---- OUTPUTS: PLC -> REMOTE SYSTEM
 	
 	// process data
-    nFlowMeasured		AT %Q* : INT;   // [SLM]
+    nFlowMeasured		AT %Q* : INT;   // [raw]
                                             
 	// system                               
 	bRemoteActive		AT %Q* : BOOL;	// remote system is currently active
