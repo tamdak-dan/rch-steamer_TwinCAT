@@ -161,7 +161,7 @@
 		</System>
 		<Plc>
 			<Project GUID="{0620E3FE-F520-43EC-B6C2-27AFBA942A9A}" Name="Steamer" PrjFilePath="Steamer\Steamer.plcproj" TmcFilePath="Steamer\Steamer.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{0146F6F4-B281-D6D9-E9BD-594AF1CF141C}" TmcPath="Steamer\Steamer.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{34F27A07-C518-FEE2-64D0-73692EB09AAD}" TmcPath="Steamer\Steamer.tmc">
 					<Name>Steamer Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">
@@ -366,11 +366,6 @@
 							<Type>INT</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE_DB15.bDeliveryEnalbe</Name>
-							<Comment><![CDATA[ delivery enabled]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
 							<Name>GVL_REMOTE_DB15.bCmdFaultReset</Name>
 							<Comment><![CDATA[ fault reset]]></Comment>
 							<Type>BOOL</Type>
@@ -497,6 +492,11 @@ boLED2_AlarmLight			AT %Q* : BOOL;
 							<Name>GVL_IO.nEipConnectionState</Name>
 							<Comment><![CDATA[ status of EIP connection from terminal]]></Comment>
 							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bDeliveryEnable</Name>
+							<Comment><![CDATA[ delivery enabled]]></Comment>
+							<Type>BOOL</Type>
 						</Var>
 					</Vars>
 					<Contexts>
@@ -1478,7 +1478,7 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 							<Entry>
 								<Type GUID="{18071995-0000-0000-0000-002000000009}">ARRAY [0..8] OF BIT</Type>
 							</Entry>
-							<Entry Name="Value" Index="#x6060" Sub="#x11" Flags="#x00021000">
+							<Entry Name="Value" Index="#x6060" Sub="#x11" Flags="#x00091000">
 								<Type>INT</Type>
 							</Entry>
 						</Pdo>
@@ -1648,7 +1648,7 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 			<OwnerB Name="TIID^Device 4 (Onboard I/O Device)^Term 1 (CX7028)">
 				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bAutofillEnable" VarB="Module 5 (DI_2x)^DI_2x Input Channel 1^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bCmdFaultReset" VarB="Module 3 (DIO_2x)^DIO_2x Input Channel 2^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bDeliveryEnalbe" VarB="Module 3 (DIO_2x)^DIO_2x Input Channel 1^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bDeliveryEnable" VarB="Module 3 (DIO_2x)^DIO_2x Input Channel 1^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bRemoteEnable" VarB="Module 1 (DIO_2x)^DIO_2x Input Channel 1^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.bSesEnable" VarB="Module 1 (DIO_2x)^DIO_2x Input Channel 2^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_REMOTE_DB15.nSetFlow" VarB="Module 7 (AI_2x)^AI_2x Standard Channel 1^Value"/>

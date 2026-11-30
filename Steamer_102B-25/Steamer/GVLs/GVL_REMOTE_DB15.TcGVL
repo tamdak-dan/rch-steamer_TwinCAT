@@ -8,7 +8,7 @@ VAR_GLOBAL
 	nSetFlowPrev			   : INT;	// previously applied value   
 	bRemoteEnable		AT %I* : BOOL;
 	bSesEnable			AT %I* : BOOL;
-    bDeliveryEnalbe		AT %I* : BOOL;   // delivery enabled
+    bDeliveryEnable		AT %I* : BOOL;   // delivery enabled
     bCmdFaultReset     	AT %I* : BOOL;   // fault reset
 	bAutofillEnable		AT %I* : BOOL;
 	
