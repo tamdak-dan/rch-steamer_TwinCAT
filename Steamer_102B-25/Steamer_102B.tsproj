@@ -1478,7 +1478,7 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 							<Entry>
 								<Type GUID="{18071995-0000-0000-0000-002000000009}">ARRAY [0..8] OF BIT</Type>
 							</Entry>
-							<Entry Name="Value" Index="#x6060" Sub="#x11" Flags="#x00091000">
+							<Entry Name="Value" Index="#x6060" Sub="#x11" Flags="#x00021000">
 								<Type>INT</Type>
 							</Entry>
 						</Pdo>

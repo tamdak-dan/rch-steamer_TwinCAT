@@ -154,6 +154,8 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
 	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 THEN
 		bCmdApplySetpoints := TRUE;
 		GVL_REMOTE_DB15.nSetFlowPrev := GVL_REMOTE_DB15.nSetFlow;
+	ELSE 
+		bCmdApplySetpoints := FALSE;
 	END_IF
 	
 END_IF
@@ -235,6 +237,13 @@ GVL_REMOTE_EIP.nFaultCode3 := aActiveFaults_BYTE[3];
 GVL_REMOTE_EIP.nFaultCode4 := aActiveFaults_BYTE[4];
 GVL_REMOTE_EIP.nFaultCode5 := aActiveFaults_BYTE[5];
 
+
+// publish DB15 status
+GVL_REMOTE_DB15.nFlowMeasured := TO_INT(stProcess.rFlowFiltered/GVL_HMI.stHmiStatus.stProcess.rFlowRated*16383);
+GVL_REMOTE_DB15.bRemoteActive := (GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2);
+GVL_REMOTE_DB15.bSystemOk := NOT stFaults.bAnyFault;
+GVL_REMOTE_DB15.bSteamFlowing := (eState = E_SystemState.SteamFlowing);
+GVL_REMOTE_DB15.bAtSetpoint := stProcess.bFlowInBand;
 
 // capture PLC system time
 fbTime();
