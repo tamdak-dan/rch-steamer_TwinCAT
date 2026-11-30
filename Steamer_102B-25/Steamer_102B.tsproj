@@ -141,133 +141,133 @@
 		</System>
 		<Plc>
 			<Project GUID="{0620E3FE-F520-43EC-B6C2-27AFBA942A9A}" Name="Steamer" PrjFilePath="Steamer\Steamer.plcproj" TmcFilePath="Steamer\Steamer.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{F4641CA6-9AA2-0936-4B44-AD52EA2421F8}" TmcPath="Steamer\Steamer.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{0EA82DCD-53BD-DC42-7BF0-E030643FA2A3}" TmcPath="Steamer\Steamer.tmc">
 					<Name>Steamer Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">
 						<Name>PlcTask Outputs</Name>
 						<Var>
-							<Name>GVL_REMOTE.nStateCode</Name>
+							<Name>GVL_REMOTE_EIP.nStateCode</Name>
 							<Comment><![CDATA[ E_SystemState: 0 Init, 10 CheckIfHot, 20 FillWater, 30 PurgeVessel, 40 SetDiffPressure, 50 InitMain, 60 SteamFlowing, 70 SesOff, 80 Maintenance, 99 Fault]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.rFlowMeasured</Name>
-							<Comment><![CDATA[ [SLM]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rFlowSetpoint</Name>
-							<Comment><![CDATA[ setpoint the PLC is actually using [SLM]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rPT1</Name>
-							<Comment><![CDATA[ upstream [Torr]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rPT2</Name>
-							<Comment><![CDATA[ downstream [Torr]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rTC1</Name>
-							<Comment><![CDATA[ SPA [degC]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rTC2</Name>
-							<Comment><![CDATA[ flow meter [degC]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rTC3</Name>
-							<Comment><![CDATA[ external line [degC]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.rTC4</Name>
-							<Comment><![CDATA[ process out [degC]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.nConnectionCode</Name>
+							<Name>GVL_REMOTE_EIP.nConnectionCode</Name>
 							<Comment><![CDATA[ 0 nothing, 1 connected and receiving, 2 connected not receiving, 3 not connected]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nModelSlm</Name>
+							<Name>GVL_REMOTE_EIP.nModelSlm</Name>
 							<Comment><![CDATA[ 25, 50, or 0 = not set]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nFaultCode1</Name>
+							<Name>GVL_REMOTE_EIP.rFlowMeasured</Name>
+							<Comment><![CDATA[ [SLM]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rFlowSetpoint</Name>
+							<Comment><![CDATA[ setpoint the PLC is actually using [SLM]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rPT1</Name>
+							<Comment><![CDATA[ upstream [Torr]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rPT2</Name>
+							<Comment><![CDATA[ downstream [Torr]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rTC1</Name>
+							<Comment><![CDATA[ SPA [degC]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rTC2</Name>
+							<Comment><![CDATA[ flow meter [degC]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rTC3</Name>
+							<Comment><![CDATA[ external line [degC]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.rTC4</Name>
+							<Comment><![CDATA[ process out [degC]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.nFaultCode1</Name>
 							<Comment><![CDATA[ E_FaultId of active fault 1 (first-out), 0 = empty]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nFaultCode2</Name>
+							<Name>GVL_REMOTE_EIP.nFaultCode2</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nFaultCode3</Name>
+							<Name>GVL_REMOTE_EIP.nFaultCode3</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nFaultCode4</Name>
+							<Name>GVL_REMOTE_EIP.nFaultCode4</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nFaultCode5</Name>
+							<Name>GVL_REMOTE_EIP.nFaultCode5</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bAnyFault</Name>
+							<Name>GVL_REMOTE_EIP.bAnyFault</Name>
 							<Comment><![CDATA[ any fault active]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bSesOn</Name>
+							<Name>GVL_REMOTE_EIP.bSesOn</Name>
 							<Comment><![CDATA[ system enabled (startup or running)]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bSteamReady</Name>
+							<Name>GVL_REMOTE_EIP.bSteamReady</Name>
 							<Comment><![CDATA[ system is in run mode ready to deliver steam]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bDeliveryOn</Name>
+							<Name>GVL_REMOTE_EIP.bDeliveryOn</Name>
 							<Comment><![CDATA[ delivery enabled (SV3 open)]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bOutSpare1</Name>
+							<Name>GVL_REMOTE_EIP.bOutSpare1</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bOutSpare2</Name>
+							<Name>GVL_REMOTE_EIP.bOutSpare2</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bOutSpare3</Name>
+							<Name>GVL_REMOTE_EIP.bOutSpare3</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bOutSpare4</Name>
+							<Name>GVL_REMOTE_EIP.bOutSpare4</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nOutSpare5</Name>
+							<Name>GVL_REMOTE_EIP.nOutSpare5</Name>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nOutSpare6</Name>
+							<Name>GVL_REMOTE_EIP.nOutSpare6</Name>
 							<Type>INT</Type>
 						</Var>
 						<Var>
@@ -304,65 +304,90 @@
 							<Name>GVL_IO.boH4_ExternalHeater</Name>
 							<Type>BOOL</Type>
 						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bRemoteActive</Name>
+							<Comment><![CDATA[ remote system is currently active]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.nFlowMeasured</Name>
+							<Comment><![CDATA[ [raw]]]></Comment>
+							<Type>INT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bSystemOk</Name>
+							<Comment><![CDATA[ system OK - no alarms present]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bSteamFlowing</Name>
+							<Comment><![CDATA[ system enabled (startup or running)]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bAtSetpoint</Name>
+							<Comment><![CDATA[ system is in run mode ready to deliver steam]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
 					</Vars>
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
 						<Var>
-							<Name>GVL_REMOTE.rSetFlow</Name>
-							<Comment><![CDATA[ flow setpoint [SLM]]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.nSpareIn</Name>
-							<Comment><![CDATA[ reserved, keeps rSetFlow on a 4-byte boundary    ]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_REMOTE.bCmdSesOn</Name>
+							<Name>GVL_REMOTE_EIP.bCmdSesOn</Name>
 							<Comment><![CDATA[ system enabled  (SES on)]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdSesOff</Name>
+							<Name>GVL_REMOTE_EIP.bCmdSesOff</Name>
 							<Comment><![CDATA[ system disabled (SES off)]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdDeliveryOn</Name>
+							<Name>GVL_REMOTE_EIP.rSetFlow</Name>
+							<Comment><![CDATA[ flow setpoint [SLM]]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.nSpareIn</Name>
+							<Comment><![CDATA[ reserved, keeps rSetFlow on a 4-byte boundary    ]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_EIP.bCmdDeliveryOn</Name>
 							<Comment><![CDATA[ delivery enabled]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdDeliveryOff</Name>
+							<Name>GVL_REMOTE_EIP.bCmdDeliveryOff</Name>
 							<Comment><![CDATA[ delivery disabled]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdFaultReset</Name>
+							<Name>GVL_REMOTE_EIP.bCmdFaultReset</Name>
 							<Comment><![CDATA[ fault reset]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdApplyFlow</Name>
+							<Name>GVL_REMOTE_EIP.bCmdApplyFlow</Name>
 							<Comment><![CDATA[ take rSetFlow as the new flow setpoint]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdSpare1</Name>
+							<Name>GVL_REMOTE_EIP.bCmdSpare1</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.bCmdSpare2</Name>
+							<Name>GVL_REMOTE_EIP.bCmdSpare2</Name>
 							<Comment><![CDATA[ ]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nCmdSpare3</Name>
+							<Name>GVL_REMOTE_EIP.nCmdSpare3</Name>
 							<Type>BYTE</Type>
 						</Var>
 						<Var>
-							<Name>GVL_REMOTE.nCmdSpare4</Name>
+							<Name>GVL_REMOTE_EIP.nCmdSpare4</Name>
 							<Type>INT</Type>
 						</Var>
 						<Var>
@@ -425,6 +450,33 @@ boLED2_AlarmLight			AT %Q* : BOOL;
 							<Name>GVL_IO.nEipConnectionState</Name>
 							<Comment><![CDATA[ status of EIP connection from terminal]]></Comment>
 							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.nSetFlow</Name>
+							<Comment><![CDATA[ flow setpoint [raw] ]]></Comment>
+							<Type>INT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bRemoteEnable</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bSesEnable</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bDeliveryEnalbe</Name>
+							<Comment><![CDATA[ delivery enabled]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bCmdFaultReset</Name>
+							<Comment><![CDATA[ fault reset]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_REMOTE_DB15.bAutofillEnable</Name>
+							<Type>BOOL</Type>
 						</Var>
 					</Vars>
 					<Contexts>
@@ -1315,44 +1367,44 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 			<OwnerB Name="TIID^EipAdapter (ECAT EIP Adapter (EL665x-0010))^Box 7 (TC EtherNet/IP Slave)">
 				<Link VarA="PlcTask Inputs^GVL_IO.nEipBoxState" VarB="Inputs^State"/>
 				<Link VarA="PlcTask Inputs^GVL_IO.nEipConnectionState" VarB="Assembly 1 (Input/Output)^Inputs^ConnState"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdApplyFlow" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_ApplyFlow"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdDeliveryOff" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_DeliveryOff"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdDeliveryOn" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_DeliveryOn"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdFaultReset" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_FaultReset"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdSesOff" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_SesOff"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdSesOn" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_SesOn"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdSpare1" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare1"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.bCmdSpare2" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare2"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.nCmdSpare3" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare3"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.nCmdSpare4" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare4"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.nSpareIn" VarB="Assembly 1 (Input/Output)^Inputs^Spare_In"/>
-				<Link VarA="PlcTask Inputs^GVL_REMOTE.rSetFlow" VarB="Assembly 1 (Input/Output)^Inputs^FlowSetpoint"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bAnyFault" VarB="Assembly 1 (Input/Output)^Outputs^FaultActive"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bDeliveryOn" VarB="Assembly 1 (Input/Output)^Outputs^DeliveryEnabled"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bOutSpare1" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare1"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bOutSpare2" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare2"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bOutSpare3" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare3"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bOutSpare4" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare4"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bSesOn" VarB="Assembly 1 (Input/Output)^Outputs^SystemEnabled"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.bSteamReady" VarB="Assembly 1 (Input/Output)^Outputs^SteamReady"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nConnectionCode" VarB="Assembly 1 (Input/Output)^Outputs^ConnectionCode"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nFaultCode1" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode1"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nFaultCode2" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode2"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nFaultCode3" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode3"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nFaultCode4" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode4"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nFaultCode5" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode5"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nModelSlm" VarB="Assembly 1 (Input/Output)^Outputs^ModelActive"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nOutSpare5" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare5"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nOutSpare6" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare6"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.nStateCode" VarB="Assembly 1 (Input/Output)^Outputs^StateCode"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rFlowMeasured" VarB="Assembly 1 (Input/Output)^Outputs^FlowMeasured"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rFlowSetpoint" VarB="Assembly 1 (Input/Output)^Outputs^FlowSetpoint_PLC"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rPT1" VarB="Assembly 1 (Input/Output)^Outputs^Pressure1_Upstream"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rPT2" VarB="Assembly 1 (Input/Output)^Outputs^Pressure2_Downstream"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rTC1" VarB="Assembly 1 (Input/Output)^Outputs^Temp1_SPA"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rTC2" VarB="Assembly 1 (Input/Output)^Outputs^Temp2_Flowmeter"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rTC3" VarB="Assembly 1 (Input/Output)^Outputs^Temp3_External"/>
-				<Link VarA="PlcTask Outputs^GVL_REMOTE.rTC4" VarB="Assembly 1 (Input/Output)^Outputs^Temp4_Process"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdApplyFlow" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_ApplyFlow"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdDeliveryOff" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_DeliveryOff"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdDeliveryOn" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_DeliveryOn"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdFaultReset" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_FaultReset"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdSesOff" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_SesOff"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdSesOn" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_SesOn"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdSpare1" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare1"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.bCmdSpare2" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare2"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.nCmdSpare3" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare3"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.nCmdSpare4" VarB="Assembly 1 (Input/Output)^Inputs^Cmd_Spare4"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.nSpareIn" VarB="Assembly 1 (Input/Output)^Inputs^Spare_In"/>
+				<Link VarA="PlcTask Inputs^GVL_REMOTE_EIP.rSetFlow" VarB="Assembly 1 (Input/Output)^Inputs^FlowSetpoint"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bAnyFault" VarB="Assembly 1 (Input/Output)^Outputs^FaultActive"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bDeliveryOn" VarB="Assembly 1 (Input/Output)^Outputs^DeliveryEnabled"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bOutSpare1" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare1"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bOutSpare2" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare2"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bOutSpare3" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare3"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bOutSpare4" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare4"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bSesOn" VarB="Assembly 1 (Input/Output)^Outputs^SystemEnabled"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.bSteamReady" VarB="Assembly 1 (Input/Output)^Outputs^SteamReady"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nConnectionCode" VarB="Assembly 1 (Input/Output)^Outputs^ConnectionCode"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nFaultCode1" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode1"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nFaultCode2" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode2"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nFaultCode3" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode3"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nFaultCode4" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode4"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nFaultCode5" VarB="Assembly 1 (Input/Output)^Outputs^FaultCode5"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nModelSlm" VarB="Assembly 1 (Input/Output)^Outputs^ModelActive"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nOutSpare5" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare5"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nOutSpare6" VarB="Assembly 1 (Input/Output)^Outputs^Out_Spare6"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.nStateCode" VarB="Assembly 1 (Input/Output)^Outputs^StateCode"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rFlowMeasured" VarB="Assembly 1 (Input/Output)^Outputs^FlowMeasured"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rFlowSetpoint" VarB="Assembly 1 (Input/Output)^Outputs^FlowSetpoint_PLC"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rPT1" VarB="Assembly 1 (Input/Output)^Outputs^Pressure1_Upstream"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rPT2" VarB="Assembly 1 (Input/Output)^Outputs^Pressure2_Downstream"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rTC1" VarB="Assembly 1 (Input/Output)^Outputs^Temp1_SPA"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rTC2" VarB="Assembly 1 (Input/Output)^Outputs^Temp2_Flowmeter"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rTC3" VarB="Assembly 1 (Input/Output)^Outputs^Temp3_External"/>
+				<Link VarA="PlcTask Outputs^GVL_REMOTE_EIP.rTC4" VarB="Assembly 1 (Input/Output)^Outputs^Temp4_Process"/>
 			</OwnerB>
 		</OwnerA>
 	</Mappings>
