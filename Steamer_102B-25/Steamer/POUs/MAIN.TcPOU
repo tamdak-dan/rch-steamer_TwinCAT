@@ -111,10 +111,10 @@ IF fbHmi.bCmdApplySetpoints THEN
 	IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_REMOTE_EIP.rSetFlow; END_IF
 	IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
 		// if flow setpoint greater than 0 and less than 10% rated flow, clamp to 10%
-		IF GVL_REMOTE_DB15.rSetFlow > 0 AND GVL_REMOTE_DB15.rSetFlow < 16383 * 0.10 THEN
-			GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMax * 0.10;
-		ELSIF GVL_REMOTE_DB15.rSetFlow >= 16383 * 0.10 THEN
-			GVL_HMI.stHmiSetpoints.rSetFlow := GVL_REMOTE_DB15.rSetFlow/16383 * GVL_SysParameters.rFlowMax;
+		IF GVL_REMOTE_DB15.nSetFlow > 0 AND INT_TO_REAL(GVL_REMOTE_DB15.nSetFlow) < 16383 * 0.10 THEN
+			GVL_HMI.stHmiSetpoints.rSetFlow := GVL_HMI.stHmiStatus.stProcess.rFlowRated * 0.10;
+		ELSIF INT_TO_REAL(GVL_REMOTE_DB15.nSetFlow) >= 16383 * 0.10 THEN
+			GVL_HMI.stHmiSetpoints.rSetFlow := INT_TO_REAL(GVL_REMOTE_DB15.nSetFlow)/16383 * GVL_HMI.stHmiStatus.stProcess.rFlowRated;
 		END_IF
 	END_IF
 		

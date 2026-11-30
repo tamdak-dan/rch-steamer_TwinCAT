@@ -36,5 +36,15 @@
       <From>rtApplyFlow</From>
       <To>rtApplyFlow_EIP</To>
     </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="accab6fa-bf8b-4d56-a182-32b71496cff6">GVL_REMOTE_DB15</Type>
+      <From>rSetFlow</From>
+      <To>nSetFlow</To>
+    </RenamedSymbol>
+    <RenamedSymbol>
+      <Type guid="accab6fa-bf8b-4d56-a182-32b71496cff6">GVL_REMOTE_DB15</Type>
+      <From>rFlowMeasured</From>
+      <To>nFlowMeasured</To>
+    </RenamedSymbol>
   </Renames>
 </Refactors>
