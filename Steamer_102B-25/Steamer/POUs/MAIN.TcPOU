@@ -39,6 +39,11 @@ VAR
 	tonSetTimeDelay				: TON;
 	tSetTimeDelay				: TIME := T#250MS;
 	
+	// persistant data
+	tonSaveDelay				: TON;
+	fbSavePersistent			: WritePersistentData;
+	
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -226,6 +231,14 @@ fbOutputHandler(
 	arValveOverride := GVL_HMI.stHmiCommand.aValveCmd,
 	stProcess := fbProcessCalcs.stProcessValues
 );
+
+
+// save persistant data
+tonSaveDelay(IN := TRUE, PT := T#3S);
+IF tonSaveDelay.Q THEN
+	tonSaveDelay(IN := FALSE);
+END_IF
+fbSavePersistent(NETID := '', PORT := 851, START := tonSaveDelay.Q, TMOUT := T#5S);
 
 
 ]]></ST>

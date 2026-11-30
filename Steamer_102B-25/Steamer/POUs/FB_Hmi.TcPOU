@@ -114,7 +114,7 @@ bCmdDB15Off			:= ftRemoteOff.Q;
 
 IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 AND bCmdDB15Off THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 0;
-ELSIF bCmdDB15On AND tonUptime.PT > T#5S THEN
+ELSIF bCmdDB15On THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 2;
 END_IF
 
