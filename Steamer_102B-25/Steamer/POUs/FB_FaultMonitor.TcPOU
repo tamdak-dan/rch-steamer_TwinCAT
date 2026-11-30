@@ -339,7 +339,7 @@ IF GVL_HMI.stHmiSetpoints.bSetSize25L THEN
 	stProcess.rFlowRated := 25;
 ELSIF GVL_HMI.stHmiSetpoints.bSetSize50L THEN
 	GVL_SysParameters.rMaxFlowDpRatio := 0.5;
-	stProcess.rFlowRated := 100;
+	stProcess.rFlowRated := 50;
 END_IF
 tonFlowRatio(IN := bSteamFlowing
  			 AND (stProcess.rFlowSetpoint > (0.20 * stProcess.rFlowRated))
