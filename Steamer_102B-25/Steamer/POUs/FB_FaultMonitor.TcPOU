@@ -217,6 +217,7 @@ END_IF
 rtColdStart(CLK := bColdStart);
 IF rtColdStart.Q AND NOT bExternalHeaterOff THEN
     rExtTempAtStart := stProcess.rTc3External;
+	IF rExtTempAtStart > 90 THEN rExtTempAtStart := 90; END_IF
     bExtRiseArmed   := TRUE;
     bExtRiseTested  := FALSE;
 END_IF
@@ -246,7 +247,7 @@ END_IF
 // Empty-vessel check. The filter is deliberately much longer during purge,
 // because purge repeatedly drains the vessel on purpose and the level would
 // otherwise trip this constantly.
-tonWaterEmpty(IN := NOT bWaterEmptyFiltered, PT := SEL(bPurgeActive, T#2S, T#120S));
+tonWaterEmpty(IN := NOT bWaterEmptyFiltered, PT := SEL((eState = E_SystemState.SesOff OR eState = E_SystemState.Maintenance) , T#2S, T#120S));
 
 IF tonWaterEmpty.Q THEN
 	stFaults.bWaterEmpty := TRUE;
