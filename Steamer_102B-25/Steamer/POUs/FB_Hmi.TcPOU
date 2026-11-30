@@ -65,6 +65,7 @@ VAR
 	rtRemoteOn, rtSesOn_DB15, rtDelOn_DB15, rtReset_DB15, rtAutofillOn_DB15 : R_TRIG;
 	// f_trig for DB15 data
 	ftRemoteOff, ftSesOff_DB15, ftDelOff_DB15, ftAutofillOff_DB15 : F_TRIG;
+	bDb15FirstPass : BOOL := TRUE;
 	
 END_VAR
 
@@ -113,7 +114,7 @@ bCmdDB15Off			:= ftRemoteOff.Q;
 
 IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 AND bCmdDB15Off THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 0;
-ELSIF bCmdDB15On THEN
+ELSIF bCmdDB15On AND tonUptime.PT > T#5S THEN
 	GVL_HMI.stHmiSetpoints.bSetRemoteMode := 2;
 END_IF
 
@@ -142,22 +143,32 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN
 	bCmdAutofillOff  	:= GVL_HMI.stHmiCommand.bAutofillOff;
 
 // set commands from Remote DB15 if active
-ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 AND GVL_REMOTE_DB15.bRemoteEnable THEN
-	bCmdSesOn          	:= rtSesOn_DB15.Q;
-    bCmdSesOff         	:= ftSesOff_DB15.Q;
-    bCmdDeliveryOn     	:= rtDelOn_DB15.Q;
-    bCmdDeliveryOff    	:= ftDelOff_DB15.Q;
-    bCmdFaultReset     	:= rtReset_DB15.Q;
-	bCmdAutofillOn		:= rtAutofillOn_DB15.Q;
-	bCmdAutofillOff		:= ftAutofillOff_DB15.Q;
+ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
 	
-	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 OR bCmdSesOn THEN
+	IF GVL_REMOTE_DB15.bRemoteEnable THEN
+		bCmdSesOn          	:= rtSesOn_DB15.Q;
+		bCmdSesOff         	:= ftSesOff_DB15.Q;
+		bCmdDeliveryOn     	:= rtDelOn_DB15.Q;
+		bCmdDeliveryOff    	:= ftDelOff_DB15.Q;
+		bCmdFaultReset     	:= rtReset_DB15.Q;
+		bCmdAutofillOn		:= rtAutofillOn_DB15.Q;
+		bCmdAutofillOff		:= ftAutofillOff_DB15.Q;
+	ELSIF eState <> E_SystemState.SesOff THEN
+		bCmdSesOff := TRUE;
+	END_IF
+	
+	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 OR bCmdSesOn OR bDb15FirstPass THEN
 		bCmdApplySetpoints := TRUE;
+		bDb15FirstPass := FALSE;
 		GVL_REMOTE_DB15.nSetFlowPrev := GVL_REMOTE_DB15.nSetFlow;
 	ELSE 
 		bCmdApplySetpoints := FALSE;
 	END_IF
 	
+END_IF
+
+IF GVL_HMI.stHmiSetpoints.bSetRemoteMode <> 2 THEN
+	bDb15FirstPass := TRUE;
 END_IF
 
 // process HMI commands independent of remote/local control

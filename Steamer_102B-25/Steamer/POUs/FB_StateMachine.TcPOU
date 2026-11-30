@@ -296,7 +296,7 @@ END_IF]]></ST>
       <Declaration><![CDATA[// TODO: real temperature bands from params (Warmup Temp V1535, Max Temp V1522).
 METHOD PRIVATE _TempsInBand : BOOL
 VAR
-	rTempBand 	: REAL := 5.0;
+	rTempBand 	: REAL := 8.0;
 	bTc1InBand	: BOOL;
 	bTc2InBand	: BOOL;
 	bTc3InBand	: BOOL;
@@ -312,7 +312,7 @@ IF (stProcessValues.rTc2FlowMeter >= GVL_SysParameters.rFlowMeterTempSp - rTempB
 	bTc2InBand := TRUE;
 END_IF
 
-IF NOT bExtHeaterEnable
+IF NOT GVL_HMI.stHmiSetpoints.bSetExternalHeater
      OR ( (stProcessValues.rTc3External >= GVL_SysParameters.rExtMinReadyTemp)
       AND (stProcessValues.rTc3External <  GVL_SysParameters.rExtHeaterTempSp + rTempBand) ) THEN
 	bTc3InBand := TRUE;
