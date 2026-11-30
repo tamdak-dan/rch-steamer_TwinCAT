@@ -118,8 +118,8 @@ IF fbHmi.bCmdApplySetpoints THEN
 		END_IF
 	END_IF
 		
-	IF GVL_HMI.stHmiSetpoints.rSetFlow < GVL_SysParameters.rFlowMin THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMin; END_IF
-	IF GVL_HMI.stHmiSetpoints.rSetFlow > GVL_SysParameters.rFlowMax THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMax; END_IF
+	IF GVL_HMI.stHmiSetpoints.rSetFlow < GVL_HMI.stHmiStatus.stProcess.rFlowRated * 0.1 THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_HMI.stHmiStatus.stProcess.rFlowRated * 0.1; END_IF
+	IF GVL_HMI.stHmiSetpoints.rSetFlow > GVL_HMI.stHmiStatus.stProcess.rFlowRated THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_HMI.stHmiStatus.stProcess.rFlowRated; END_IF
 END_IF
 
 // handling of clock set from HMI
