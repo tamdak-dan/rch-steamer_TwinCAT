@@ -4,8 +4,9 @@
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
 	// HMI Variables
-	HMI_bRun 	: BOOL;
-	HMI_nPT1	: INT;
+	HMI_bRun 			: BOOL;
+	HMI_nPT1			: INT;
+	nDB15SetFlow_volts	: UINT;
 	
 	// state machine
 	eSystemState		: E_SystemState;
@@ -108,6 +109,15 @@ IF fbHmi.bCmdTempLoopOn THEN fbStateMachine.RequestTempLoop(TRUE); END_IF
 IF fbHmi.bCmdTempLoopOff THEN fbStateMachine.RequestTempLoop(FALSE); END_IF
 IF fbHmi.bCmdApplySetpoints THEN 
 	IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_REMOTE_EIP.rSetFlow; END_IF
+	IF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
+		// if flow setpoint greater than 0 and less than 10% rated flow, clamp to 10%
+		IF GVL_REMOTE_DB15.rSetFlow > 0 AND GVL_REMOTE_DB15.rSetFlow < 16383 * 0.10 THEN
+			GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMax * 10;
+		ELSIF GVL_REMOTE_DB15.rSetFlow > 16383 * 0.10 THEN
+			GVL_HMI.stHmiSetpoints.rSetFlow := GVL_REMOTE_DB15.rSetFlow;
+		END_IF
+	END_IF
+		
 	IF GVL_HMI.stHmiSetpoints.rSetFlow < GVL_SysParameters.rFlowMin THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMin; END_IF
 	IF GVL_HMI.stHmiSetpoints.rSetFlow > GVL_SysParameters.rFlowMax THEN GVL_HMI.stHmiSetpoints.rSetFlow := GVL_SysParameters.rFlowMax; END_IF
 END_IF
