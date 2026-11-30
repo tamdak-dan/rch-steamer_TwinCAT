@@ -22,7 +22,7 @@ VAR_OUTPUT
 	bSpaFlushReset	 : BOOL;				// reset SPA flush fb
 	bDeliveryEnable	 : BOOL;				// enable steam delivery
 	bAutofillEnable	 : BOOL := TRUE;		// enable water autofill during running states
-	bExtHeaterEnable : BOOL;				// enable external heater
+	bExtHeaterEnable : BOOL := TRUE;		// enable external heater
 	bDpLoopEnable	 : BOOL := TRUE;		// enable dp loop
 	bTempLoopEnable	 : BOOL := TRUE;		// enable temp loop
     bReady           : BOOL;   				// green Ready: in SteamFlowing, in-band, no faults
