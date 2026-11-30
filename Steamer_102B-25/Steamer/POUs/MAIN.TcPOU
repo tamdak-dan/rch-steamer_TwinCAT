@@ -68,7 +68,7 @@ fbFaultMonitor(
 	bSteamFlowing := fbStateMachine.bDeliveryEnable,
 	bWaterEmptyFiltered := fbWaterFill.bEmptyFiltered,
 	bWaterCenterFiltered := fbWaterFill.bCenterFiltered,
-	bExternalHeaterOff := NOT fbStateMachine.bExtHeaterEnable,
+	bExternalHeaterOff := NOT GVL_HMI.stHmiSetpoints.bSetExternalHeater,
 	bHmiHeartbeatOk := NOT fbHmi.bHmiCommLoss
 	);
 	
@@ -203,7 +203,7 @@ fbPressureControl(
 	eState := fbStateMachine.eState,        
 	bDpControlOff := NOT fbStateMachine.bDpLoopEnable,
 	bTempControlOff := NOT fbStateMachine.bTempLoopEnable,
-	bExtHeaterEnable := fbStateMachine.bExtHeaterEnable,
+	bExtHeaterEnable := GVL_HMI.stHmiSetpoints.bSetExternalHeater,
 	stProcess := fbProcessCalcs.stProcessValues,
 	stSetpoints := GVL_HMI.stHmiSetpoints ,
 	bFlushed := fbSpaFlush.bSpaFlushed,

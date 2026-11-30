@@ -142,7 +142,7 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 1 THEN
 	bCmdAutofillOff  	:= GVL_HMI.stHmiCommand.bAutofillOff;
 
 // set commands from Remote DB15 if active
-ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
+ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 AND GVL_REMOTE_DB15.bRemoteEnable THEN
 	bCmdSesOn          	:= rtSesOn_DB15.Q;
     bCmdSesOff         	:= ftSesOff_DB15.Q;
     bCmdDeliveryOn     	:= rtDelOn_DB15.Q;
@@ -151,7 +151,7 @@ ELSIF GVL_HMI.stHmiSetpoints.bSetRemoteMode = 2 THEN
 	bCmdAutofillOn		:= rtAutofillOn_DB15.Q;
 	bCmdAutofillOff		:= ftAutofillOff_DB15.Q;
 	
-	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 THEN
+	IF ABS(GVL_REMOTE_DB15.nSetFlow - GVL_REMOTE_DB15.nSetFlowPrev) > 150 OR bCmdSesOn THEN
 		bCmdApplySetpoints := TRUE;
 		GVL_REMOTE_DB15.nSetFlowPrev := GVL_REMOTE_DB15.nSetFlow;
 	ELSE 
